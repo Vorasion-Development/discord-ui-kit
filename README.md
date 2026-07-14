@@ -8,14 +8,14 @@ This contains methods for buttons, modals, select menus and more, while still be
 This package is very simple to use, just set up a `UIClient` in the same folder where you initialize your bot:
 
 ```typescript
-import { Client, GatewayIntentBits } from 'discord.js';
-import { UIClient } from '@vorasion-dev/discord-ui-kit';
+import { Client, GatewayIntentBits } from 'discord.js'
+import { UIClient } from '@vorasion-dev/discord-ui-kit'
 
 const client = new Client({
-    intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent]
-});
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent],
+})
 
-const uiClient = new UIClient();
+const uiClient = new UIClient()
 
 // ...
 ```
@@ -27,13 +27,13 @@ Then use it for whatever, for example:
 ```typescript
 // ...
 
-client.on("message", async (message) => {
-    if (message.content === "!confirm") {
-        const button = uiClient.buttons.success("Confirm")
-        const row = uiClient.actionRows.singleComponent(button)
+client.on('message', async (message) => {
+  if (message.content === '!confirm') {
+    const button = uiClient.buttons.success('Confirm')
+    const row = uiClient.actionRows.singleComponent(button)
 
-        await message.reply({ content: "Are you sure you want to do this?", components: [row] })
-    }
+    await message.reply({ content: 'Are you sure you want to do this?', components: [row] })
+  }
 })
 
 // ...

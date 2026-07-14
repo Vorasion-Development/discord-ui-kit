@@ -7,7 +7,7 @@ export default defineConfig({
     profile: 'esm-only',
   },
   dts: {
-    tsgo: true
+    tsgo: true,
   },
   entry: ['./src/index.ts'],
   exports: {
