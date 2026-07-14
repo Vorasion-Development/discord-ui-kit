@@ -1,0 +1,73 @@
+{
+  "name": "@vorasion-dev/discord-ui-kit",
+  "version": "0.0.1",
+  "private": false,
+  "description": "The UI Kit for Discord that saves boilerplate for Discord.js",
+  "homepage": "https://github.com/Vorasion-Development/discord-ui-kit#readme",
+  "bugs": {
+    "url": "https://github.com/Vorasion-Development/discord-ui-kit/issues"
+  },
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Vorasion Development",
+    "url": "https://github.com/Vorasion-Development"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vorasion-Development/discord-ui-kit.git"
+  },
+  "files": [
+    "dist",
+    "package.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check": "pnpm typecheck && pnpm format --check && pnpm lint",
+    "commit": "cz",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "prepare": "husky",
+    "prepublishOnly": "pnpm test --run && pnpm build",
+    "update": "taze",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/core": "^0.18.5",
+    "@commitlint/cli": "^21.2.1",
+    "@commitlint/config-conventional": "^21.2.0",
+    "@commitlint/cz-commitlint": "^21.2.0",
+    "@commitlint/types": "^21.2.0",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@vitest/coverage-v8": "^4.1.10",
+    "@wallabyjs/cli": "^1.0.25",
+    "commitizen": "^4.3.2",
+    "husky": "^9.1.7",
+    "inquirer": "^9.3.8",
+    "oxfmt": "^0.58.0",
+    "oxlint": "^1.73.0",
+    "publint": "^0.3.21",
+    "taze": "^19.14.1",
+    "tsdown": "^0.22.7",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10"
+  },
+  "peerDependencies": {
+    "@discordjs/builders": "^1.x",
+    "discord.js": "^14.x"
+  },
+  "readme": "README.md"
+}
